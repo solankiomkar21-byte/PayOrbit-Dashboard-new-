@@ -1,0 +1,363 @@
+{
+  "auditTimestamp": "2026-12-16T18:58:57.199Z",
+  "fixtureCount": 22,
+  "metrics": {
+    "classification": {
+      "numerator": 20,
+      "denominator": 20,
+      "percentage": 100
+    },
+    "scalarFields": {
+      "numerator": 86,
+      "denominator": 87,
+      "percentage": 98.85
+    },
+    "financialFields": {
+      "numerator": 28,
+      "denominator": 29,
+      "percentage": 96.55
+    },
+    "lineItemRows": {
+      "numerator": 49,
+      "denominator": 49,
+      "percentage": 100
+    },
+    "lineSku": {
+      "numerator": 33,
+      "denominator": 33,
+      "percentage": 100
+    },
+    "lineQuantity": {
+      "numerator": 49,
+      "denominator": 49,
+      "percentage": 100
+    },
+    "lineUnit": {
+      "numerator": 49,
+      "denominator": 49,
+      "percentage": 100
+    },
+    "lineUnitPrice": {
+      "numerator": 47,
+      "denominator": 47,
+      "percentage": 100
+    },
+    "lineCurrency": {
+      "numerator": 47,
+      "denominator": 47,
+      "percentage": 100
+    },
+    "lineTotal": {
+      "numerator": 47,
+      "denominator": 47,
+      "percentage": 100
+    },
+    "subtotalAndGrandTotal": {
+      "numerator": 14,
+      "denominator": 14,
+      "percentage": 100
+    },
+    "pageReferences": {
+      "numerator": 84,
+      "denominator": 84,
+      "percentage": 100
+    },
+    "boundingBoxAlignment": {
+      "numerator": 84,
+      "denominator": 84,
+      "percentage": 100
+    },
+    "sourceTraceabilityFields": {
+      "numerator": 84,
+      "denominator": 84,
+      "percentage": 100
+    },
+    "scannedAndCorruptedPolicy": {
+      "numerator": 2,
+      "denominator": 2,
+      "percentage": 100
+    }
+  },
+  "dbAndRegressionChecks": {
+    "v9UpgradePreservedHistory": true,
+    "reprocessingNoDuplicateLineItems": false,
+    "dbJsonSchemaVersion": 5,
+    "dbJsonPreserved": true
+  },
+  "defectCount": 2,
+  "defects": [
+    {
+      "fixtureId": "F08_CI_UNUSUAL_NUMBERS",
+      "category": "QUALITY_ASSESSMENT",
+      "detail": "Quality status mismatch: expected 'GOOD', got 'REQUIRES_MANUAL_REVIEW'"
+    },
+    {
+      "fixtureId": "F12_ROTATED_270_AND_90_PDF",
+      "category": "FINANCIAL_FIELD",
+      "detail": "Field 'total_invoice_amount' mismatch: expected norm='4850' (raw='4,850.00'), got extracted='4,8' norm='4.8'"
+    }
+  ],
+  "fixtureResults": [
+    {
+      "fixtureId": "F01_CI_30_LINE_ITEMS",
+      "filename": "F01_CI_30_LINE_ITEMS.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F02_CI_MULTIPAGE_CONTINUATION",
+      "filename": "F02_CI_MULTIPAGE_CONTINUATION.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F03_PL_MULTI_PKG_UNITS",
+      "filename": "F03_PL_MULTI_PKG_UNITS.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Packing List",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F04_CI_WRAPPED_DESCRIPTIONS",
+      "filename": "F04_CI_WRAPPED_DESCRIPTIONS.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F05_CI_DISCOUNTS_FREIGHT_INSURANCE_TAX",
+      "filename": "F05_CI_DISCOUNTS_FREIGHT_INSURANCE_TAX.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F06_PO_TWO_COLUMN_LAYOUT",
+      "filename": "F06_PO_TWO_COLUMN_LAYOUT.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Purchase Order",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F07_CI_REPEATED_HEADERS_FOOTERS",
+      "filename": "F07_CI_REPEATED_HEADERS_FOOTERS.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F08_CI_UNUSUAL_NUMBERS",
+      "filename": "F08_CI_UNUSUAL_NUMBERS.pdf",
+      "passed": false,
+      "mismatches": [
+        "Quality status mismatch: expected 'GOOD', got 'REQUIRES_MANUAL_REVIEW'"
+      ],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "REQUIRES_MANUAL_REVIEW",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": [
+        "Financial reconciliation delta: components sum to -249.25 vs declared total 12,50,000.00."
+      ]
+    },
+    {
+      "fixtureId": "F09_CI_MULTI_CURRENCY_AMBIGUOUS_SYMBOL",
+      "filename": "F09_CI_MULTI_CURRENCY_AMBIGUOUS_SYMBOL.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "REQUIRES_MANUAL_REVIEW",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": [
+        "Ambiguous symbol '$' found alongside document currency 'SGD'; manual currency confirmation required."
+      ]
+    },
+    {
+      "fixtureId": "F10_SCANNED_IMAGE_ONLY",
+      "filename": "F10_SCANNED_IMAGE_ONLY.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "SCANNED_DOCUMENT",
+      "observedPredictedType": "UNKNOWN_DOCUMENT_TYPE",
+      "observedWarnings": [
+        "OCR_REQUIRED: Scanned/image-only PDF detected with zero selectable digital text."
+      ]
+    },
+    {
+      "fixtureId": "F11_CORRUPTED_TRUNCATED_PDF",
+      "filename": "F11_CORRUPTED_TRUNCATED_PDF.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "FAILED",
+      "observedQuality": "CORRUPTED_DOCUMENT",
+      "observedPredictedType": "UNKNOWN_DOCUMENT_TYPE",
+      "observedWarnings": [
+        "CORRUPTED_PDF: Invalid PDF structure."
+      ]
+    },
+    {
+      "fixtureId": "F12_ROTATED_270_AND_90_PDF",
+      "filename": "F12_ROTATED_270_AND_90_PDF.pdf",
+      "passed": false,
+      "mismatches": [
+        "Field 'total_invoice_amount' mismatch: expected norm='4850' (raw='4,850.00'), got extracted='4,8' norm='4.8'"
+      ],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": [
+        "Rotated page geometry detected on page(s) 1, 2; viewport coordinates normalized."
+      ]
+    },
+    {
+      "fixtureId": "F13_COO_MISSING_OPTIONAL_FIELDS",
+      "filename": "F13_COO_MISSING_OPTIONAL_FIELDS.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Certificate of Origin",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F14_CI_INCONSISTENT_TOTALS",
+      "filename": "F14_CI_INCONSISTENT_TOTALS.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "REQUIRES_MANUAL_REVIEW",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": [
+        "Material line-item quantity × unit price discrepancy detected; manual review required.",
+        "Financial reconciliation delta: components sum to 6500.00 vs declared total 7,100.00."
+      ]
+    },
+    {
+      "fixtureId": "F15_CI_REPEATED_DESC_DIFF_SKUS",
+      "filename": "F15_CI_REPEATED_DESC_DIFF_SKUS.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F16_CI_JPY_ZERO_DECIMAL",
+      "filename": "F16_CI_JPY_ZERO_DECIMAL.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F17_CI_KWD_THREE_DECIMALS",
+      "filename": "F17_CI_KWD_THREE_DECIMALS.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F18_CI_GBP_STACKED_BOXES",
+      "filename": "F18_CI_GBP_STACKED_BOXES.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F19_BL_MULTI_CONTAINER",
+      "filename": "F19_BL_MULTI_CONTAINER.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Bill of Lading",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F20_PO_ALTERNATE_FONT_RIGHT_ALIGNED",
+      "filename": "F20_PO_ALTERNATE_FONT_RIGHT_ALIGNED.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Purchase Order",
+      "observedWarnings": []
+    },
+    {
+      "fixtureId": "F21_CI_INR_MIXED_STAMP",
+      "filename": "F21_CI_INR_MIXED_STAMP.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Commercial Invoice",
+      "observedWarnings": [
+        "Mixed text and embedded image elements on page(s) 1; image stamps/scans are not OCR-parsed."
+      ]
+    },
+    {
+      "fixtureId": "F22_COO_WINANSI_ACCENTS",
+      "filename": "F22_COO_WINANSI_ACCENTS.pdf",
+      "passed": true,
+      "mismatches": [],
+      "warnings": [],
+      "observedJobStatus": "COMPLETED",
+      "observedQuality": "GOOD",
+      "observedPredictedType": "Certificate of Origin",
+      "observedWarnings": []
+    }
+  ]
+}

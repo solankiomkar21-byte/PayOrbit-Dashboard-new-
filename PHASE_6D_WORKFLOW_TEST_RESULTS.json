@@ -1,0 +1,144 @@
+{
+  "auditTimestamp": "2026-12-20T07:25:41.500Z",
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0
+  },
+  "findings": [],
+  "results": [
+    {
+      "id": "AUDIT-SM-01",
+      "section": "State Machine / Bypass",
+      "passed": true,
+      "detail": "POST /extraction/confirm {markUserVerified:true} on F09 resulted in workflowStatus=REVIEW_REQUIRED (confirmations=0)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "AUDIT-SM-02",
+      "section": "State Machine",
+      "passed": true,
+      "detail": "POST /transition {targetStatus:'CONFIRMED'} on unreviewed F09 returned HTTP 400",
+      "severity": "HIGH"
+    },
+    {
+      "id": "AUDIT-SM-03",
+      "section": "State Machine",
+      "passed": true,
+      "detail": "Illegal transition UPLOADED -> VALIDATION_COMPLETED rejected with HTTP 400",
+      "severity": "HIGH"
+    },
+    {
+      "id": "AUDIT-IMM-01",
+      "section": "Confirmation Immutability",
+      "passed": true,
+      "detail": "Concurrent double confirm created 1 confirmation(s); statuses=[200, 409]",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "AUDIT-IMM-02",
+      "section": "Confirmation Immutability",
+      "passed": true,
+      "detail": "Direct field edit on CONFIRMED document without explicit reopen returned HTTP 409",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "AUDIT-IMM-03",
+      "section": "Confirmation Immutability",
+      "passed": true,
+      "detail": "Direct line-item edit=409, retry=409 on CONFIRMED doc without reopen",
+      "severity": "HIGH"
+    },
+    {
+      "id": "AUDIT-IMM-04",
+      "section": "Confirmation Snapshot History",
+      "passed": true,
+      "detail": "Reopen blank=400, reopen=200, totalSnapshots=2, v1SnapshotPreserved=true",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "AUDIT-IMM-05",
+      "section": "Confirmation Immutability",
+      "passed": true,
+      "detail": "Running validation on group containing CONFIRMED doc kept workflowStatus=CONFIRMED",
+      "severity": "HIGH"
+    },
+    {
+      "id": "AUDIT-REV-01",
+      "section": "Human Review Preservation",
+      "passed": true,
+      "detail": "Same-version retry preserved manual correction: userCorrectedValue=MANUAL-PRE-RETRY-999, rawExtracted=INV-F14-BADMATH",
+      "severity": "HIGH"
+    },
+    {
+      "id": "AUDIT-VAL-02",
+      "section": "Financial Reconciliation Gate",
+      "passed": true,
+      "detail": "Editing non-financial HS code on F14 kept confirmation blocked (HTTP 400, blockers=LINE_ITEM_MISMATCH_UNRESOLVED,FINANCIAL_RECONCILIATION_MISMATCH)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "AUDIT-REV-02",
+      "section": "Line-Item Restore",
+      "passed": true,
+      "detail": "Line-item restore returned HTTP 200 and logged LINE_ITEM_RESTORED",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "AUDIT-GRP-01",
+      "section": "Transaction Document Grouping",
+      "passed": true,
+      "detail": "Duplicate group member link handled idempotently (alreadyMember=true, members=2)",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "AUDIT-VAL-01",
+      "section": "Discrepancy Gate",
+      "passed": true,
+      "detail": "Confirm after resolving CRITICAL discrepancy as CONFIRMED_MISMATCH blocked with HTTP 400",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "AUDIT-VAL-03",
+      "section": "Waiver Snapshot Transparency",
+      "passed": true,
+      "detail": "Confirmation with WAIVED_WITH_REASON recorded unresolvedCount=2 preserving status=WAIVED_WITH_REASON",
+      "severity": "HIGH"
+    },
+    {
+      "id": "AUDIT-SEC-01",
+      "section": "RBAC Bank Isolation",
+      "passed": true,
+      "detail": "Bank Officer 2 (bank-2) accessing comp-1 document returned HTTP 403",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "AUDIT-SEC-02",
+      "section": "RBAC Company Isolation",
+      "passed": true,
+      "detail": "Customer 2 (comp-2) spoofing overview?companyId=comp-1 returned HTTP 403",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "AUDIT-SEC-03",
+      "section": "RBAC 4-Role Permissions",
+      "passed": true,
+      "detail": "Officer confirm=403, Auditor unlink=403, Customer cfg=403, Admin cfg=200",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "AUDIT-SEC-04",
+      "section": "Audit Trail Immutability",
+      "passed": true,
+      "detail": "DELETE /documents/:id/audit returned HTTP 404 (no mutable/delete audit routes exist)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "AUDIT-DB-01",
+      "section": "Banking DB Preservation",
+      "passed": true,
+      "detail": "server/data/db.json schemaVersion=5",
+      "severity": "CRITICAL"
+    }
+  ]
+}
